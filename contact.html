@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Nepal Trek Guide</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- nav bar -->
+  <nav class="main-nav" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">&#9968; Nepal Trek Guide</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="treks.html">Treks</a></li>
+        <li><a href="tips.html">Tips</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="links.html">Links</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- page banner / label -->
+  <div class="page-banner">
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you</p>
+  </div>
+
+  <main>
+    <div class="container">
+
+      <!--  there is two column layout which contains form and info -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; align-items: start;">
+
+        <!--contact form on the left--> 
+        <div>
+          <h2>Send Us a Message</h2>
+          <p>
+            Fill out the form below and we will get back to you within 24 hours.
+            All fields marked with <strong style="color:red;">*</strong> are required.
+          </p>
+
+          <!--contact form -->
+          <form id="contactForm" class="contact-form" novalidate>
+
+            <!-- Name field -->
+            <div class="form-group">
+              <label for="name">Full Name <span style="color:red;">*</span></label>
+              <input type="text"
+                     id="name"
+                     name="name"
+                     placeholder="e.g. Alice Thapa"
+                     autocomplete="name" />
+              <!-- Error message is shown by Javascript validation -->
+              <span class="error-msg" id="name-error"></span>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group">
+              <label for="email">Email Address <span style="color:red;">*</span></label>
+              <input type="email"
+                     id="email"
+                     name="email"
+                     placeholder="e.g. alice@example.com"
+                     autocomplete="email" />
+              <span class="error-msg" id="email-error"></span>
+            </div>
+
+            <!-- Phone field  -->
+            <div class="form-group">
+              <label for="phone">Phone Number <em style="font-weight:normal; font-size:0.85rem;">(optional)</em></label>
+              <input type="tel"
+                     id="phone"
+                     name="phone"
+                     placeholder="e.g. +977 98XXXXXXXX"
+                     autocomplete="tel" />
+              <span class="error-msg" id="phone-error"></span>
+            </div>
+
+            <!--  This is Subject Dropdown -->
+            <div class="form-group">
+              <label for="subject">Subject <span style="color:red;">*</span></label>
+              <select id="subject" name="subject">
+                <option value="">-- Please select a subject --</option>
+                <option value="trek-inquiry">Trek Inquiry</option>
+                <option value="booking">Booking Assistance</option>
+                <option value="permits">Permits &amp; Documents</option>
+                <option value="gear">Gear Advice</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="error-msg" id="subject-error"></span>
+            </div>
+
+            <!--  This is message textarea -->
+            <div class="form-group">
+              <label for="message">Your Message <span style="color:red;">*</span></label>
+              <textarea id="message"
+                        name="message"
+                        placeholder="Tell us how we can help you..."></textarea>
+              <span class="error-msg" id="message-error"></span>
+            </div>
+
+            <!--  This is newsletter checkbox -->
+            <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+              <input type="checkbox" id="newsletter" name="newsletter"
+                     style="width:auto; accent-color:var(--primary);" />
+              <label for="newsletter" style="font-weight:normal; margin:0;">
+                Subscribe to our newsletter for trekking tips and news
+              </label>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn" style="width:100%; margin-top:10px;">
+              &#9993; Send Message
+            </button>
+
+            <!-- Success message  -->
+            <div id="form-success">
+              &#10003; Thank you! Your message has been sent. We will respond within 24 hours.
+            </div>
+
+          </form>
+          
+        </div>
+
+        <!--Contact information on the right -->
+        <div>
+          <h2>Get in Touch</h2>
+
+          <!--  This is contact info box -->
+          <div class="highlight-box">
+            <h3> Our Office</h3>
+            <address style="font-style:normal; line-height:2;">
+              Nepal Trek Guide<br />
+              Trekking Info Centre<br />
+              Thamel, Kathmandu<br />
+              Nepal, 44600
+            </address>
+          </div>
+
+          <div class="highlight-box" style="margin-top: 20px;">
+            <h3> Contact Details</h3>
+            <p>
+              <!-- Email links -->
+               Email: <a href="mailto:info@nepaltrekguide.com">info@nepaltrekguide.com</a><br />
+               Phone: +977-1-4700000<br />
+               WhatsApp: +977-9800000000
+            </p>
+          </div>
+
+          <div class="highlight-box" style="margin-top: 20px;">
+            <h3> Office Hours</h3>
+            <!--  this is  a table showing office hours -->
+            <table style="width:100%; font-size:0.9rem; border-collapse:collapse;">
+              <tr>
+                <td style="padding:5px 0;"><strong>Sunday – Friday</strong></td>
+                <td style="padding:5px 0;">9:00 AM – 6:00 PM</td>
+              </tr>
+              <tr>
+                <td style="padding:5px 0;"><strong>Saturday</strong></td>
+                <td style="padding:5px 0;">10:00 AM – 3:00 PM</td>
+              </tr>
+              <tr>
+                <td style="padding:5px 0;"><strong>Public Holidays</strong></td>
+                <td style="padding:5px 0;">Closed</td>
+              </tr>
+            </table>
+          </div>
+
+          <!--  external links -->
+          <div style="margin-top: 20px;">
+            <h3>Follow Our Adventures</h3>
+            <div class="ext-links" style="margin-top:10px;">
+             
+              <a href="https://www.youtube.com" target="_blank" rel="noopener" class="ext-link-btn">YouTube &#8599;</a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener" class="ext-link-btn">Instagram &#8599;</a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener" class="ext-link-btn">Facebook &#8599;</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+     
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h4>Nepal Trek Guide</h4>
+          <address>
+            Trekking Info Centre<br />
+            Thamel, Kathmandu, Nepal 44600<br />
+            Email: <a href="mailto:info@nepaltrekguide.com">info@nepaltrekguide.com</a><br />
+            Phone: +977-1-4700000
+          </address>
+        </div>
+        <div class="footer-nav">
+          <h4>Quick Navigation</h4>
+          <nav aria-label="Secondary Navigation">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="treks.html">Treks</a></li>
+              <li><a href="tips.html">Trekking Tips</a></li>
+              <li><a href="gallery.html">Photo Gallery</a></li>
+              <li><a href="links.html">Useful Links</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div>
+          <h4>External Resources</h4>
+          <ul style="list-style:none;">
+            <li><a href="https://ntb.gov.np/" target="_blank" rel="noopener">Nepal Tourism Board &#8599;</a></li>
+            <li><a href="https://www.nationalgeographic.com" target="_blank" rel="noopener">National Geographic &#8599;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Nepal Trek Guide | Kathmandu, Nepal |
+          <a href="contact.html">Contact Us</a> | <a href="about.html">About</a></p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- The JavaScript file handles the form validation logic -->
+<script src="js/main.js"></script>
+
+<!--  This is responsive fix for contact page two-column layout on mobile phone -->
+<style>
+  @media (max-width: 700px) {
+    .container > div[style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+</body>
+</html>

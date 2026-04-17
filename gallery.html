@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery - Nepal Trek Guide</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- this is gallery lightbox styles which is simple pure CSS/JS overlay -->
+  <style>
+    /* The lightbox overlay  covers the entire screen when active */
+    .lightbox {
+      display: none;             
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* show the lightbox when .active class is added by Javascript */
+    .lightbox.active {
+      display: flex;
+    }
+
+    /* the large image inside the  lightbox */
+    .lightbox img {
+      max-width: 90%;
+      max-height: 75vh;
+      border-radius: 6px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    }
+
+    /* caption text showm  below the image in lightbox */
+    .lightbox-caption {
+      color: white;
+      margin-top: 15px;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    /*  It is the close button for lightbox */
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 25px;
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover { color: var(--secondary); }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!--The persistant navigation whcih is same across all pages -->
+  <nav class="main-nav" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">&#9968; Nepal Trek Guide</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="treks.html">Treks</a></li>
+        <li><a href="tips.html">Tips</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="links.html">Links</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- page banner  -->
+  <div class="page-banner">
+    <h1>Photo Gallery</h1>
+    <p>Stunning images from Nepal's trekking trails — click a photo to enlarge</p>
+  </div>
+
+  <main>
+    <div class="container">
+
+      <p>
+        Browse through these beautiful photographs from Nepal's most iconic trekking regions.
+        Click any thumbnail to view a larger version.
+      </p>
+
+      <!--It is gallery grid which consists a grids of clickable photo thumbanils -->
+      <div class="gallery-grid">
+
+        <!--The gallery item 1 contains everest base camp-->
+        <div class="gallery-item">
+          
+          <a href="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&h=900&fit=crop"
+             target="_blank"
+             rel="noopener"
+             title="View larger: Everest Base Camp"
+             onclick="openLightbox(event, this, 'Everest Base Camp Trek')">
+
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=300&h=300&fit=crop"
+                 alt="Everest Base Camp trek path with mountains in background"
+                 loading="lazy" />
+          </a>
+        </div>
+
+        <!-- The gallery item 2 contains Annapurna -->
+        <div class="gallery-item">
+          <a href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=900&fit=crop"
+             target="_blank" rel="noopener"
+             title="View larger: Annapurna Range"
+             onclick="openLightbox(event, this, 'Annapurna Mountain Range')">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop"
+                 alt="Annapurna mountain range with dramatic clouds"
+                 loading="lazy" />
+          </a>
+        </div>
+
+        <!--  The gallery item 3 contains langtang valley -->
+        <div class="gallery-item">
+          <a href="https://images.unsplash.com/photo-1535913989690-f90e1c2d4cfa?w=1200&h=900&fit=crop"
+             target="_blank" rel="noopener"
+             title="View larger: Langtang Valley"
+             onclick="openLightbox(event, this, 'Langtang Valley')">
+            <img src="https://images.unsplash.com/photo-1535913989690-f90e1c2d4cfa?w=300&h=300&fit=crop"
+                 alt="Langtang Valley green valley with mountains"
+                 loading="lazy" />
+          </a>
+        </div>
+
+        <!-- the gallery item 4 contains himalayan mountain trail -->
+        <div class="gallery-item">
+          <a href="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1200&h=900&fit=crop"
+             target="_blank" rel="noopener"
+             title="View larger: Mountain Trail"
+             onclick="openLightbox(event, this, 'Himalayan Mountain Trail')">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=300&h=300&fit=crop"
+                 alt="Trekker walking on Himalayan mountain trail"
+                 loading="lazy" />
+          </a>
+        </div>
+
+        <!-- The gallery item 5 contains sunrise -->
+        <div class="gallery-item">
+          <a href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&h=900&fit=crop"
+             target="_blank" rel="noopener"
+             title="View larger: Mountain Sunrise"
+             onclick="openLightbox(event, this, 'Himalayan Sunrise')">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=300&h=300&fit=crop"
+                 alt="Golden sunrise over snow-capped Himalayan peaks"
+                 loading="lazy" />
+          </a>
+        </div>
+
+        <!-- The gallery item 6 contains Boudhanath Stupa -->
+        <div class="gallery-item">
+          <a href="https://th.bing.com/th/id/R.7b16fb850196263ff81bfe8271e42634?rik=y6S%2bCNKVuxx8JQ&pid=ImgRaw&r=0"
+             target="_blank" rel="noopener"
+             title="View larger: Kathmandu Temple"
+             onclick="openLightbox(event, this, 'Kathmandu Boudhanath Stupa')">
+            <img src="https://th.bing.com/th/id/R.7b16fb850196263ff81bfe8271e42634?rik=y6S%2bCNKVuxx8JQ&pid=ImgRaw&r=0"
+                 alt="Boudhanath stupa in Kathmandu Nepal"
+                 loading="lazy" />
+          </a>
+        </div>
+
+        <!-- The gallery item 7 contains mountain lake -->
+        <div class="gallery-item">
+          <a href="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=1200&h=900&fit=crop"
+             target="_blank" rel="noopener"
+             title="View larger: Mountain Lake"
+             onclick="openLightbox(event, this, 'Himalayan Mountain Lake')">
+            <img src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=300&h=300&fit=crop"
+                 alt="Serene mountain lake reflecting snow peaks"
+                 loading="lazy" />
+          </a>
+        </div>
+
+        <!-- The gallery item 8 contains forest trail -->
+        <div class="gallery-item">
+          <a href="https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?w=1200&h=900&fit=crop"
+             target="_blank" rel="noopener"
+             title="View larger: Trekking Path"
+             onclick="openLightbox(event, this, 'Nepal Trekking Path Through Forest')">
+            <img src="https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?w=300&h=300&fit=crop"
+                 alt="Winding trekking path through dense green Himalayan forest"
+                 loading="lazy" />
+          </a>
+        </div>
+
+      </div>
+
+      <!-- This is the note about gallery for users  -->
+      <p style="color: #666; font-size: 0.9rem; margin-top: 15px; text-align: center;">
+         Click any image to view a larger version. Images open in a lightbox or new tab.
+      </p>
+
+      <!--  This is Call to action to explore more -->
+      <div style="text-align:center; margin-top: 30px;">
+        <a href="treks.html" class="btn">Explore Trek Routes</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- This is lightbox overlay -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Image Lightbox">
+    <!-- Close button -->
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close image">&times;</button>
+    <!--  The large image will be  displayed here by javascript -->
+    <img id="lightbox-img" src="" alt="Enlarged gallery photo" />
+    <!-- Caption below the image -->
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h4>Nepal Trek Guide</h4>
+          <address>
+            Trekking Info Centre<br />
+            Thamel, Kathmandu, Nepal 44600<br />
+            Email: <a href="mailto:info@nepaltrekguide.com">info@nepaltrekguide.com</a><br />
+            Phone: +977-1-4700000
+          </address>
+        </div>
+        <div class="footer-nav">
+          <h4>Quick Navigation</h4>
+          <nav aria-label="Secondary Navigation">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="treks.html">Treks</a></li>
+              <li><a href="tips.html">Trekking Tips</a></li>
+              <li><a href="gallery.html">Photo Gallery</a></li>
+              <li><a href="links.html">Useful Links</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div>
+          <h4>External Resources</h4>
+          <ul style="list-style:none;">
+            <li><a href="https://ntb.gov.np/" target="_blank" rel="noopener">Nepal Tourism Board &#8599;</a></li>
+            <li><a href="https://www.nationalgeographic.com" target="_blank" rel="noopener">National Geographic &#8599;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Nepal Trek Guide | Kathmandu, Nepal |
+          <a href="contact.html">Contact Us</a> | <a href="about.html">About</a></p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- This is lightbox javascript  -->
+<script>
+  // this is a function to open the lightbox when a thumbnail is clicked 
+  function openLightbox(event, linkEl, caption) {
+    event.preventDefault();  //  to stop the link from opening in new tab
+
+    var largeSrc = linkEl.href;                     //  to get full-size image URL from link href
+    document.getElementById('lightbox-img').src = largeSrc; 
+    document.getElementById('lightbox-caption').textContent = caption;
+    document.getElementById('lightbox').classList.add('active');  // Show lightbox
+
+    // it allow closing by pressing Escape key
+    document.addEventListener('keydown', handleEscKey);
+  }
+
+  //  a function to close the lightbox
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightbox-img').src = '';  // Clear the image source to free memory
+    document.removeEventListener('keydown', handleEscKey); // remove the escape key listener
+  }
+
+  //  a function to close if Escape key is pressed
+  function handleEscKey(e) {
+    if (e.key === 'Escape') { closeLightbox(); }
+  }
+
+  // it close lightbox when clicking on the dark background or  outside the image
+  document.getElementById('lightbox').addEventListener('click', function (e) {
+    if (e.target === this) { closeLightbox(); }
+  });
+</script>
+
+<script src="js/main.js"></script> <!--main javascript file -->
+</body>
+</html>

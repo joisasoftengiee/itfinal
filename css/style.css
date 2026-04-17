@@ -504,3 +504,50 @@ footer a:hover {
 .gallery-item:hover img {
   transform: scale(1.08);
 }
+
+/*  external links section */
+
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.ext-link-btn {
+  padding: 8px 18px;
+  background: var(--dark);
+  color: var(--white);
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.ext-link-btn:hover {
+  background: var(--secondary);
+  color: var(--dark);
+}
+
+.ext-link-btn:visited { color: var(--white); }
+
+
+.tips-list {
+  list-style: none;
+  margin: 15px 0;
+}
+
+.tips-list li {
+  padding: 8px 0 8px 30px;
+  position: relative;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.tips-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+

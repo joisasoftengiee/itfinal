@@ -1,0 +1,361 @@
+
+/* --- CSS Variables --- */
+:root {
+  --primary: #2c6e49;       /* Forest green */
+  --secondary: #f4a261;     /* Warm orange accent */
+  --dark: #1a1a2e;          /* Dark navy background */
+  --light: #f8f5f0;         /* Cream/off-white */
+  --white: #ffffff;
+  --text: #333333;
+  --text-light: #666666;
+  --link-color: #2c6e49;
+  --link-hover: #f4a261;
+  --link-visited: #7b4ea0;  /* Different visited link color */
+  --footer-bg: #1a1a2e;
+  --nav-bg: #2c6e49;
+  --max-width: 1320px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;           
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--light);
+  text-align: left;         
+}
+
+/* --- Page Wrapper (Max Width) --- */
+.page-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* nav bar (for all pages) */
+nav.main-nav {
+  background-color: var(--nav-bg);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+nav.main-nav .nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+/* site name in nav */
+nav.main-nav .logo {
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 14px 0;
+  letter-spacing: 1px;
+}
+
+/* navigation links list */
+nav.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0;
+}
+
+nav.main-nav ul li a {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  padding: 18px 16px;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.5px;
+}
+
+/* nav link on hover */
+nav.main-nav ul li a:hover {
+  background-color: var(--secondary);
+  color: var(--dark);
+}
+
+/* active page highlight */
+nav.main-nav ul li a.active {
+  background-color: rgba(255,255,255,0.2);
+  border-bottom: 3px solid var(--secondary);
+}
+
+/* links with different colors */
+a {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+a:visited {
+  color: var(--link-visited);  
+}
+
+/* image slider */
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* Slide uses background images defined inline */
+.slide {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay text on slider */
+.slide-caption {
+  text-align: center;
+  color: var(--white);
+  background: rgba(0,0,0,0.5);
+  padding: 30px 50px;
+  border-radius: 6px;
+}
+
+.slide-caption h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.slide-caption p {
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+/* Slider buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 10px 18px;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 4px;
+}
+
+.slider-btn:hover { background: var(--secondary); color: var(--dark); }
+.slider-btn.prev { left: 15px; }
+.slider-btn.next { right: 15px; }
+
+/* Slider dots */
+.slider-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  border: none;
+}
+
+.dot.active { background: var(--secondary); }
+
+/* main content section */
+.container {
+  max-width: 960px;           
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* page title banner */
+.page-banner {
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: var(--white);
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.page-banner p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Section headings */
+h2 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+  border-left: 4px solid var(--secondary);
+  padding-left: 12px;
+}
+
+h3 {
+  font-size: 1.3rem;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+p { margin-bottom: 15px; }
+
+/* cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+/* button */
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--secondary);
+  color: var(--dark);
+}
+/* footer */
+footer {
+  background-color: var(--footer-bg);
+  color: #aaa;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+}
+
+footer .footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+footer .footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+footer h4 {
+  color: var(--white);
+  margin-bottom: 12px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Secondary text-only navigation in footer */
+footer .footer-nav ul {
+  list-style: none;
+}
+
+footer .footer-nav ul li {
+  margin-bottom: 6px;
+}
+
+footer .footer-nav ul li a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+footer .footer-nav ul li a:hover {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+footer .footer-bottom {
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+footer address {
+  font-style: normal;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+footer a {
+  color: #aaa;
+}
+
+footer a:hover {
+  color: var(--secondary);
+}

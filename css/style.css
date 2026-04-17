@@ -359,3 +359,114 @@ footer a {
 footer a:hover {
   color: var(--secondary);
 }
+
+/* table */
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 0.95rem;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.styled-table thead tr {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.styled-table tbody tr:hover {
+  background-color: #f0f7f4;
+}
+
+.styled-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* hightlight box */
+.highlight-box {
+  background: linear-gradient(135deg, #e8f4ef, #fff8f0);
+  border: 1px solid #c3e6cb;
+  border-left: 5px solid var(--primary);
+  padding: 20px 25px;
+  border-radius: 4px;
+  margin: 25px 0;
+}
+
+/* local nav (nav of trek page)  */
+.local-nav {
+  background: #e8f4ef;
+  border-left: 4px solid var(--primary);
+  padding: 15px 20px;
+  margin: 20px 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.local-nav h4 {
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.local-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.local-nav ul li a {
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  background: var(--primary);
+  color: white;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.local-nav ul li a:hover {
+  background: var(--secondary);
+  color: var(--dark);
+}
+
+/* about card grids */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.team-card {
+  text-align: center;
+  padding: 25px;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.team-card .avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+}

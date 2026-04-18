@@ -10,7 +10,7 @@
   --text-light: #666666;
   --link-color: #2c6e49;
   --link-hover: #f4a261;
-  --link-visited: #7b4ea0;  /* Different visited link color */
+  --link-visited: #7b4ea0;  /* different visited link color */
   --footer-bg: #1a1a2e;
   --nav-bg: #2c6e49;
   --max-width: 1320px;
@@ -31,14 +31,14 @@ body {
   text-align: left;         
 }
 
-/* --- Page Wrapper (Max Width) --- */
+/* --- page wrapper with max width --- */
 .page-wrapper {
   max-width: var(--max-width);
   margin: 0 auto;
   overflow: hidden;
 }
 
-/* nav bar (for all pages) */
+/* nav bar for all pages */
 nav.main-nav {
   background-color: var(--nav-bg);
   padding: 0;
@@ -291,6 +291,9 @@ p { margin-bottom: 15px; }
   background: var(--secondary);
   color: var(--dark);
 }
+
+.btn:visited { color: var(--white); }
+
 /* footer */
 footer {
   background-color: var(--footer-bg);
@@ -403,7 +406,7 @@ footer a:hover {
   margin: 25px 0;
 }
 
-/* local nav (nav of trek page)  */
+/* local nav  it is nav of trek page  */
 .local-nav {
   background: #e8f4ef;
   border-left: 4px solid var(--primary);
@@ -616,4 +619,27 @@ footer a:hover {
   border-radius: 4px;
   margin-top: 20px;
   text-align: center;
+}
+/* responsive */
+@media (max-width: 768px) {
+  nav.main-nav ul {
+    flex-wrap: wrap;
+  }
+
+  nav.main-nav ul li a {
+    padding: 12px 10px;
+    font-size: 0.85rem;
+  }
+
+  .slide-caption h1 {
+    font-size: 1.8rem;
+  }
+
+  .slider-container {
+    height: 320px;
+  }
+
+  .contact-form {
+    padding: 25px 15px;
+  }
 }
